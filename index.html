@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EGE Speaking Practice: My Region (Surgut & Moscow) | 18 Questions</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b3b3f 0%, #1a5f5c 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Poppins', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .game-box {
+            max-width: 1200px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 56px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .game-header {
+            background: #e6b422;
+            padding: 22px 30px;
+            text-align: center;
+            border-bottom: 6px solid #b4621a;
+        }
+
+        .game-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2c2118;
+            letter-spacing: -0.3px;
+        }
+
+        .game-header p {
+            margin: 8px 0 0;
+            font-size: 1rem;
+            font-weight: 500;
+            background: #ffebc2;
+            display: inline-block;
+            padding: 4px 20px;
+            border-radius: 60px;
+            color: #533e1f;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eedfa0;
+            padding: 12px 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-weight: bold;
+        }
+
+        .q-counter {
+            background: #2c5a4b;
+            color: white;
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .score-board {
+            background: #e0b074;
+            padding: 6px 22px;
+            border-radius: 40px;
+            color: #2a241a;
+            font-size: 1.1rem;
+        }
+
+        .score-board span {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-right: 6px;
+            color: #004d40;
+        }
+
+        .reset-btn {
+            background: #9c6e3e;
+            border: none;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.1s;
+            font-family: inherit;
+        }
+
+        .reset-btn:hover {
+            background: #7b542e;
+        }
+
+        .question-panel {
+            padding: 32px 32px 20px;
+            background: #fff9ef;
+        }
+
+        .question-text {
+            font-size: 1.7rem;
+            font-weight: 700;
+            line-height: 1.4;
+            background: #fcf2df;
+            padding: 24px 28px;
+            border-radius: 60px;
+            border: 1px solid #f5dcb0;
+            margin-bottom: 32px;
+            text-align: center;
+            color: #1f3e35;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .opt-btn {
+            background: white;
+            border: 3px solid #e1bc7c;
+            border-radius: 80px;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: left;
+            font-family: inherit;
+            color: #2c3820;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background: #ffe1b3;
+            border-color: #c0842c;
+            transform: scale(1.01);
+        }
+
+        .letter-badge {
+            background: #f3ca8b;
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #583d1a;
+        }
+
+        .opt-text {
+            flex: 1;
+            line-height: 1.35;
+        }
+
+        .opt-btn.correct-answer {
+            background: #bde5b0;
+            border-color: #2a802a;
+        }
+
+        .opt-btn.wrong-answer {
+            background: #f5bcac;
+            border-color: #bc4e3a;
+            text-decoration: line-through;
+        }
+
+        .opt-btn:disabled {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        .feedback-section {
+            background: #e8dbbc;
+            border-radius: 60px;
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .feedback-message {
+            background: #fffff0;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #2d522b;
+            flex: 2;
+            min-width: 200px;
+        }
+
+        .next-btn {
+            background: #48855f;
+            border: none;
+            padding: 12px 38px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #2a553a;
+            font-family: inherit;
+        }
+
+        .next-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #2a553a;
+        }
+
+        .next-btn:disabled {
+            background: #bbbb8b;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        footer {
+            background: #eedfa3;
+            text-align: center;
+            padding: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #4e3a1f;
+        }
+
+        @media (max-width: 700px) {
+            .question-text {
+                font-size: 1.3rem;
+                padding: 16px;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-bar {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="game-box">
+    <div class="game-header">
+        <h1>🗣️ EGE English: My Region</h1>
+        <p>Surgut · Moscow · Russian Cities · Speaking Practice</p>
+    </div>
+    <div class="stats-bar">
+        <div class="q-counter">Question <span id="current-q-num">1</span> / <span id="total-q">18</span></div>
+        <div class="score-board">🎯 Score: <span id="score-value">0</span> / <span id="max-score">18</span></div>
+        <button class="reset-btn" id="reset-game">⟳ Restart</button>
+    </div>
+    <div class="question-panel">
+        <div class="question-text" id="question-text">Loading...</div>
+        <div class="options-grid" id="options-container"></div>
+        <div class="feedback-section">
+            <div class="feedback-message" id="feedback-message">✨ Choose the best answer to practice for your exam</div>
+            <button class="next-btn" id="next-question-btn" disabled>Next →</button>
+        </div>
+    </div>
+    <footer>💡 All answers based on real geography: Surgut (Khanty-Mansiysk, cold climate, oil capital) & Moscow (capital, historical hub). Learn to adapt!</footer>
+</div>
+
+<script>
+    // 18 QUESTIONS based on the PDF: 
+    // 1. region location, 2. foundation & population, 3. climate, 4. famous attraction, 
+    // 5. food, 6. activities, 7. evening / young people, 8. best season, 9. tourist popularity,
+    // then additional: 10. transport, 11. local traditions, 12. eco/wildlife, 13. famous person,
+    // 14. sports facilities, 15. accommodation advice, 16. shopping, 17. language/culture, 18. future plans for tourism.
+    // All options in ENGLISH. Cities examples: Surgut, Moscow.
+    
+    const questions = [
+        { // 1 - location
+            text: "In what part of Russia do you live? Where is your city/town situated?",
+            options: [
+                "I live in Surgut, Western Siberia, in the Khanty-Mansiysk Autonomous Okrug, near the Ob River.",
+                "I live in Moscow, the capital of Russia, located in the central part of European Russia.",
+                "My town is in the Ural region, on the border between Europe and Asia.",
+                "I live in the Far East, in Vladivostok, overlooking the Pacific Ocean."
+            ],
+            correct: 0,
+            explanation: "✅ Correct model: Surgut (Western Siberia) or Moscow (Central Russia). Both are valid — choose typical region description."
+        },
+        { // 2 - foundation & population
+            text: "When was your settlement founded? What is the population?",
+            options: [
+                "Surgut was founded in 1594; today its population is about 380,000 people.",
+                "Moscow was founded in 1147; over 13 million people live in the capital.",
+                "My village was founded in the 18th century with only 2,000 residents.",
+                "Saint Petersburg was founded in 1703, population exceeds 5 million."
+            ],
+            correct: 0,
+            explanation: "📅 Surgut date: 1594 (accurate). Moscow 1147. Choose the one matching your exam region."
+        },
+        { // 3 - climate
+            text: "What is the climate like in your region?",
+            options: [
+                "Surgut has a harsh continental climate: very cold winters (down to -40°C) and short, cool summers.",
+                "Moscow's climate is temperate continental with snowy winters and warm summers.",
+                "The region has a mild maritime climate influenced by the Baltic Sea.",
+                "Subtropical climate: hot humid summers and mild winters — like Sochi."
+            ],
+            correct: 0,
+            explanation: "🌨️ Surgut = subarctic/continental extreme cold; Moscow = moderate continental. Both correct depending on your city."
+        },
+        { // 4 - famous tourist attraction
+            text: "What is the most famous tourist attraction in your city/region?",
+            options: [
+                "In Surgut, the main attraction is the Surgut Bridge (one of the longest in Siberia) and the Old Surgut historical complex.",
+                "Moscow's top attraction is Red Square, the Kremlin, and St. Basil's Cathedral.",
+                "Lake Baikal is the main natural wonder of my region.",
+                "The Kizhi Pogost with wooden churches is world-famous."
+            ],
+            correct: 0,
+            explanation: "🏛️ Adjust: Surgut Bridge & Old Surgut; Moscow Kremlin. Learn both variants."
+        },
+        { // 5 - food to try
+            text: "What food should tourists try if they visit your region?",
+            options: [
+                "In Surgut, try local fish dishes like muksun, peled, and stroganina (frozen raw fish).",
+                "In Moscow, tourists must try traditional Russian dishes: borscht, pelmeni, and blini with caviar.",
+                "You should try Tatar echpochmak and chak-chak in Kazan.",
+                "In the Far East, sample fresh crab and seafood."
+            ],
+            correct: 0,
+            explanation: "🍽️ Northern specialties (stroganina) for Surgut; borsch & pelmeni for Moscow. Great exam answer!"
+        },
+        { // 6 - activities
+            text: "What activities would you recommend to someone who visits your region?",
+            options: [
+                "In Surgut, winter activities: skiing, snowmobiling, ice fishing; summer: boat trips on the Ob River.",
+                "In Moscow, visiting museums, walking in Gorky Park, and theatre performances.",
+                "Hiking in the Altai Mountains or rafting on mountain rivers.",
+                "Attending classical ballet at the Mariinsky Theatre in St Petersburg."
+            ],
+            correct: 0,
+            explanation: "⛷️ For Surgut: extreme winter sports; Moscow: cultural walks. Be specific!"
+        },
+        { // 7 - evening / young people
+            text: "What is there to do in the evening? Where can young people spend free time?",
+            options: [
+                "In Surgut, young people go to shopping malls, cinema complexes, bowling clubs, and modern cafes in the city center.",
+                "In Moscow, youth enjoy nightclubs, rooftop bars, laser tag, and karaoke clubs.",
+                "They often gather at the embankment and open-air festivals.",
+                "Evening skating rinks and youth art spaces are popular."
+            ],
+            correct: 0,
+            explanation: "🌙 Both Surgut and Moscow have vibrant evening options. Choose the one that matches your city."
+        },
+        { // 8 - best time of year
+            text: "What is the best time of year to visit your region? Does the season matter?",
+            options: [
+                "The best time to visit Surgut is late winter (March) for snow festivals or summer (July) for white nights and comfortable temperatures.",
+                "For Moscow, late spring (May-June) and early autumn are wonderful due to mild weather.",
+                "Winter is best in Surgut for extreme sports, summer for fishing trips.",
+                "All seasons have charm, but summer offers the most activities everywhere."
+            ],
+            correct: 0,
+            explanation: "🗓️ Season matters a lot in Siberia — March & July are optimal. Moscow: May/September."
+        },
+        { // 9 - popular among tourists
+            text: "Is the place where you live popular among tourists?",
+            options: [
+                "Surgut is not a mass tourist destination, but it attracts business travelers and those interested in Siberian life and oil industry.",
+                "Moscow is extremely popular among tourists from all over the world.",
+                "It is moderately popular, mainly domestic tourists come for nature.",
+                "My region is an up-and-coming ecotourism spot."
+            ],
+            correct: 0,
+            explanation: "🌍 Surgut: less famous but authentic; Moscow: global hub. Answer based on your case."
+        },
+        { // 10 - transport (extra from typical EGE)
+            text: "How can tourists get around your city/region?",
+            options: [
+                "In Surgut, public buses, taxis, and ride-sharing apps; also local flights connect remote areas.",
+                "Moscow has an extensive metro, buses, trams, and suburban trains.",
+                "The best way is by bicycle and walking in the historic centre.",
+                "Tourists often rent cars or use river trams."
+            ],
+            correct: 0,
+            explanation: "🚌 Surgut: bus network + air transport; Moscow: metro masterpiece. Good to mention."
+        },
+        { // 11 - local traditions
+            text: "Are there any local traditions or festivals in your region?",
+            options: [
+                "In Surgut, we celebrate 'Ob-Irtysh Regatta' and the Day of the Reindeer Herder with indigenous Khanty culture.",
+                "Moscow hosts 'Moscow City Day', 'Spasskaya Tower' military festival and many international events.",
+                "Sabantuy (Tatar harvest festival) is popular in Tatarstan.",
+                "Maslenitsa (pancake week) is celebrated everywhere, especially in villages."
+            ],
+            correct: 0,
+            explanation: "🎉 Indigenous traditions (Khanty) in Surgut region; Moscow's City Day — authentic answer."
+        },
+        { // 12 - nature / wildlife
+            text: "What is special about the nature and wildlife around your city?",
+            options: [
+                "The Surgut region is full of taiga forests, swamps, and rivers; you can see moose, bears, and sables.",
+                "Moscow has large parks like Losiny Ostrov national park with elk and squirrels.",
+                "The steppe zone around Volgograd has unique birds.",
+                "Mountains and alpine meadows near Sochi."
+            ],
+            correct: 0,
+            explanation: "🐻 Surgut: wild taiga, bears; Moscow: urban forests. Useful for 'nature' questions."
+        },
+        { // 13 - famous person
+            text: "Is any famous person associated with your region?",
+            options: [
+                "Surgut is the birthplace of the famous opera singer Yevgeny Nesterenko and writer Yuri Vella.",
+                "Moscow is connected to Pushkin, Gagarin, Tchaikovsky and many world-known figures.",
+                "Novosibirsk is home to many scientists and ballet dancers.",
+                "Yekaterinburg – Boris Yeltsin and rock musicians."
+            ],
+            correct: 0,
+            explanation: "🎤 Nesterenko (Surgut), Pushkin/Gagarin (Moscow) — ready for speaking."
+        },
+        { // 14 - sports facilities
+            text: "What sports facilities are available for tourists or locals?",
+            options: [
+                "In Surgut, there are ice palaces, swimming pools, biathlon complexes, and the 'Gazovik' sports centre.",
+                "Moscow offers Luzhniki Stadium, Megasport Arena, and many fitness clubs.",
+                "Ski resorts in the Caucasus are famous.",
+                "Open-air basketball courts and skateparks are common."
+            ],
+            correct: 0,
+            explanation: "🏒 Surgut: ice hockey & biathlon; Moscow: big arenas. Solid answer for sport."
+        },
+        { // 15 - accommodation
+            text: "What kind of accommodation can tourists find?",
+            options: [
+                "In Surgut, there are hotels (Siberian courtyards), hostels, and apart-hotels for business travellers.",
+                "Moscow has luxury 5-star hotels, budget hostels, and Airbnb apartments.",
+                "Glamping sites near Lake Baikal.",
+                "Traditional wooden guesthouses in rural areas."
+            ],
+            correct: 0,
+            explanation: "🏨 Both Surgut and Moscow offer various accommodation; adjust to your region."
+        },
+        { // 16 - shopping
+            text: "What can tourists buy as a souvenir in your city?",
+            options: [
+                "In Surgut, classic souvenirs: Khanty dolls, fir cones crafts, frozen fish specialties, and amber.",
+                "In Moscow, typical souvenirs: Matryoshka dolls, ushanka hats, and Gzhel porcelain.",
+                "Lacquer boxes from Fedoskino.",
+                "Crystal glassware from Gus-Khrustalny."
+            ],
+            correct: 0,
+            explanation: "🛍️ Surgut: ethnic Khanty crafts; Moscow: matryoshka — easy to remember."
+        },
+        { // 17 - language / culture tips
+            text: "Do tourists need to know Russian or any cultural tips?",
+            options: [
+                "Yes, basic Russian phrases help, especially outside major cities. In Surgut, some indigenous Khanty language words are a sign of respect.",
+                "In Moscow, English is widely used in the center, but learning 'Spasibo' is nice.",
+                "Only knowing Russian is necessary everywhere.",
+                "Culture tip: always take off shoes when visiting homes."
+            ],
+            correct: 0,
+            explanation: "💬 Language advice: Russian basics + Khanty cultural touch for Surgut; English works in Moscow."
+        },
+        { // 18 - future tourism development
+            text: "What are the future plans to attract more tourists to your region?",
+            options: [
+                "Surgut plans to develop ethno-tourism, build new hotel complexes near the Ob River, and promote winter extreme sports.",
+                "Moscow continues to modernize museums, parks, and the 'Moscow Metro' tourist routes.",
+                "Eco-trails and wildlife observation decks are planned.",
+                "We plan to create a large amusement park and shopping outlet."
+            ],
+            correct: 0,
+            explanation: "🚀 Surgut: ethno-tourism & Ob River development; Moscow: smart tourism. Great final answer."
+        }
+    ];
+
+    // Game state
+    let currentIdx = 0;
+    let totalScore = 0;
+    let locked = false;
+    let totalQ = questions.length;
+
+    // DOM
+    const questionEl = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const feedbackEl = document.getElementById('feedback-message');
+    const nextBtn = document.getElementById('next-question-btn');
+    const resetBtn = document.getElementById('reset-game');
+    const currentQSpan = document.getElementById('current-q-num');
+    const totalQSpan = document.getElementById('total-q');
+    const scoreSpan = document.getElementById('score-value');
+    const maxScoreSpan = document.getElementById('max-score');
+
+    maxScoreSpan.textContent = totalQ;
+    totalQSpan.textContent = totalQ;
+
+    function renderQuestion() {
+        locked = false;
+        const q = questions[currentIdx];
+        questionEl.textContent = q.text;
+        optionsContainer.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            const letter = String.fromCharCode(65 + idx);
+            btn.innerHTML = `<div class="letter-badge">${letter}</div><div class="opt-text">${opt}</div>`;
+            btn.addEventListener('click', () => handleAnswer(idx));
+            optionsContainer.appendChild(btn);
+        });
+        feedbackEl.innerHTML = '📚 Select the best answer to prepare for your EGE speaking part.';
+        nextBtn.disabled = true;
+        // remove any leftover disabled styles
+        document.querySelectorAll('.opt-btn').forEach(b => {
+            b.classList.remove('correct-answer', 'wrong-answer');
+            b.disabled = false;
+        });
+    }
+
+    function handleAnswer(selectedIdx) {
+        if (locked) {
+            feedbackEl.innerHTML = '⏳ You already answered this question. Press "Next".';
+            return;
+        }
+        const q = questions[currentIdx];
+        const isCorrect = (selectedIdx === q.correct);
+        locked = true;
+
+        const allBtns = document.querySelectorAll('.opt-btn');
+        allBtns.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === q.correct) btn.classList.add('correct-answer');
+            if (idx === selectedIdx && idx !== q.correct) btn.classList.add('wrong-answer');
+        });
+
+        if (isCorrect) {
+            totalScore++;
+            feedbackEl.innerHTML = `✅ CORRECT! ${q.explanation} +1 point.`;
+        } else {
+            const correctText = q.options[q.correct];
+            feedbackEl.innerHTML = `❌ INCORRECT. The right answer: "${correctText}". ${q.explanation} No point.`;
+        }
+        scoreSpan.textContent = totalScore;
+        nextBtn.disabled = false;
+    }
+
+    function nextQuestion() {
+        if (!locked) {
+            feedbackEl.innerHTML = '⚠️ Please select an answer before moving on.';
+            return;
+        }
+        if (currentIdx + 1 < totalQ) {
+            currentIdx++;
+            renderQuestion();
+            updateCounter();
+        } else {
+            finishGame();
+        }
+    }
+
+    function updateCounter() {
+        currentQSpan.textContent = currentIdx + 1;
+    }
+
+    function finishGame() {
+        const percent = Math.round((totalScore / totalQ) * 100);
+        let msg = '';
+        if (percent === 100) msg = '🏆 Perfect score! You are ready for the EGE speaking section! 🏆';
+        else if (percent >= 70) msg = '🎉 Great job! Review a few questions and you’ll shine at the exam.';
+        else msg = '📖 Keep practicing! Focus on region-specific details (Surgut/Moscow) to improve.';
+        feedbackEl.innerHTML = `🏁 GAME OVER. Your final score: ${totalScore}/${totalQ} (${percent}%). ${msg} Press "Restart" to train again.`;
+        nextBtn.disabled = true;
+        const allBtns = document.querySelectorAll('.opt-btn');
+        allBtns.forEach(btn => btn.disabled = true);
+        locked = true;
+    }
+
+    function resetGame() {
+        currentIdx = 0;
+        totalScore = 0;
+        locked = false;
+        scoreSpan.textContent = "0";
+        renderQuestion();
+        updateCounter();
+        feedbackEl.innerHTML = '🔄 Game restarted! Practice answering about your region (Surgut / Moscow style).';
+        nextBtn.disabled = true;
+    }
+
+    nextBtn.addEventListener('click', nextQuestion);
+    resetBtn.addEventListener('click', resetGame);
+    renderQuestion();
+    updateCounter();
+</script>
+</body>
+</html>
